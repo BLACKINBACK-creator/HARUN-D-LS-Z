@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fenerbahçe Mini Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="ust-menu">
+    <div class="logo">AZİZ YILDIRIM REZİLLİKLERİ</div>
+    <nav>
+      <button id="tema-btn" type="button">Tema Değiştir</button>
+    </nav>
+  </header>
+
+  <main class="kapsayici">
+    <section class="hero">
+      <h1>20.5 SEZONDA YAŞATTIĞI SKANDALLAR</h1>
+      <p>Fenerbahçe'nin Aziz Yıldırım padişahlığı altında 20.5 sezon boyunca yaşadıgı skandallar ve rezillikler aşağıda yer alıyor.</p>
+    </section>
+
+    <section class="kartlar">
+      <div class="kart" id="SAHA İÇİ OLAYLAR">
+        <h2>Saha İçi Olaylar</h2>
+        <p>Maçlar, oyuncu - yönetim problemleri, teknik ekip sorunları.. </p>
+        <button class="kart-btn" type="button">Detay Gör</button>
+      </div>
+
+      <div class="kart" id="SAHA DIŞI OLAYLAR">
+        <h2>Saha Dışı Olaylar</h2>
+        <p>Tutulmayan sözler, yalanlar, iftiralar.. </p>
+        <button class="kart-btn" type="button">Detay Gör</button>
+      </div>
+
+      <div class="kart" id="arsiv">
+        <h2>KAYNAKÇA</h2>
+        <p>YAZILAN HER REZİLLİĞİN ALINDIĞI KAYNAKLAR BURADA MEVCUTTUR. EKLEYİP ÇIKARDIĞIMIZ HERHANGİ BİR ŞEY BULUNAMMAKTADIR.</p>
+        <button class="kart-btn" type="button">Detay Gör</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <p>© 2026 - Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- Açılır pencere ve yan ok tuşları -->
+  <div id="pencere-arka" class="pencere-arka">
+    <div class="pencere-sarma">
+      <button id="pencere-onceki" class="ok-btn" type="button" aria-label="Önceki">&#10094;</button>
+
+      <div class="pencere-kutu" role="dialog" aria-modal="true" aria-labelledby="pencere-baslik">
+        <button id="pencere-kapat" class="pencere-kapat" type="button" aria-label="Pencereyi kapat">×</button>
+
+        <div class="pencere-gorsel-alani">
+          <img id="pencere-gorsel" class="pencere-gorsel" alt="">
+          <div id="pencere-gorsel-yedek" class="pencere-gorsel-yedek">Görsel alanı</div>
+        </div>
+
+        <div class="pencere-icerik">
+          <h2 id="pencere-baslik">Başlık</h2>
+          <p id="pencere-metin">Metin buraya gelecek.</p>
+          <div class="pencere-alt">
+            <a id="pencere-link" class="pencere-link" href="#" target="_blank" rel="noopener noreferrer">Kaynağa Git →</a>
+            <span id="pencere-sayac" class="pencere-sayac">1 / 1</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="pencere-sonraki" class="ok-btn" type="button" aria-label="Sonraki">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+    const temaBtn = document.getElementById("tema-btn");
+    temaBtn.addEventListener("click", () => {
+      document.body.classList.toggle("acik-tema");
+    });
+
+    const sabitIcerikler = {
+      "SAHA İÇİ OLAYLAR": [
+        {
+          gorsel: "resimler/joachim-low-1999.svg",
+          baslik: "Joachim Löw ile Erken Ayrılık (Mayıs 1999)",
+          metin: "1998-99 sezonunda hücum futbolu oynatarak ligi 3. sırada tamamlayan genç teknik direktör Joachim Löw, Mayıs 1999'daki sert basın toplantısının ardından sezon sonunda gönderildi. Löw'ün yıllar sonra Almanya Milli Takımı ile 2014 Dünya Kupası'nı kazanması, bu ayrılığı yönetimin en sık eleştirilen sabırsızlık örneklerinden biri hâline getirdi.",
+          link: "https://www.goal.com/tr/haber/joachim-low-fenerbahce-den-neden-kovuldu-sebep-tarihe-gecen-basin-toplantisi-mi/blta51972bd6bef0f49"
+        },
+        {
+          gorsel: "resimler/ridvan-dilmen-1999.svg",
+          baslik: "Rıdvan Dilmen ve MTK Budapeşte Elenmesi (Ekim 1999)",
+          metin: "1999 yazında büyük heyecanla göreve getirilen kulüp efsanesi Rıdvan Dilmen, UEFA Kupası ilk turunda Macar temsilcisi MTK Budapeşte'ye 2-0 elenilmesinin ardından görevinden istifa etti. Sezonun henüz başında gelen ayrılık, dönem boyunca sürecek teknik direktör istikrarsızlığının ilk halkalarından biriydi.",
+          link: "https://www.hurriyet.com.tr/sporarena/suclu-benim-39105075"
+        },
+        {
+          gorsel: "resimler/pendikspor-1999.svg",
+          baslik: "Pendikspor Elenmesi ve Zeman Dönemi (Aralık 1999)",
+          metin: "Aralık 1999'da Türkiye Kupası'nda alt lig temsilcisi Pendikspor'a 2-1 yenilerek elenilmesi, kulüp tarihinin en çok konuşulan erken kupa vedalarından biri oldu. Maç sonrası Dereağzı tesislerinde taraftar protestoları ve arabalara saldırı yaşandı; teknik direktör Zdeněk Zeman dönemi de kısa süre sonra sona erdi.",
+          link: "https://www.milliyet.com.tr/skorer/tarihi-utanc-2-1-5230774"
+        },
+        {
+          gorsel: "resimler/sampiyonlar-ligi-sifir-2001.svg",
+          baslik: "Şampiyonlar Ligi'nde 'Sıfır' Puan (2001)",
+          metin: "2001-02 sezonunda Şampiyonlar Ligi grubunda oynadığı 6 maçın tamamını kaybederek grubu 0 puanla son sırada tamamlayan Fenerbahçe'de, ağır Avrupa tablosunun ardından teknik direktör Mustafa Denizli ile devre arasında yollar ayrıldı.",
+          link: "https://www.ntv.com.tr/spor/denizlinin-ikinci-yil-kabusu,2qpUwD23WUmLHW9Oy3KqMw"
+        },
+        {
+          gorsel: "resimler/lorant-oguz-cetin-2003.svg",
+          baslik: "6. Sırada Bitirilen Sezon ve Hoca Karmaşası (2002-2003)",
+          metin: "2002-03 sezonuna Werner Lorant yönetiminde giren Fenerbahçe, devre arasına kısa süre kala yeniden teknik adam değişikliğine gitti; sezon içinde Oğuz Çetin ve Tamer Güney dönemleriyle istikrar sağlanamadı ve takım ligi 6. sırada bitirdi.",
+          link: "https://www.internethaber.com/fenerbahce-liderlige-hasret-1052414h.htm"
+        },
+        {
+          gorsel: "resimler/haim-revivo-2003.svg",
+          baslik: "Haim Revivo'nun Galatasaray'a Geçişi (Ocak 2003)",
+          metin: "2002-03 sezonunun devre arasında Fenerbahçe'den ayrılan öne çıkan yabancı oyunculardan Haim Revivo'nun ezeli rakip Galatasaray ile 2,5 yıllık sözleşme imzalaması büyük tepki yarattı. Süreç, dönemin spor gündeminde en çok tartışılan kadro kırılmalarından biri oldu.",
+          link: "https://www.hurriyet.com.tr/sporarena/revivo-artik-galatasarayli-122733"
+        },
+        {
+          gorsel: "resimler/ariel-ortega-2003.svg",
+          baslik: "Ariel Ortega'nın Takımı Terk Etmesi ve FIFA Krizi (2003)",
+          metin: "Büyük beklentilerle kadroya katılan Arjantinli yıldız Ariel Ortega, yaşadığı uyum ve teknik heyet sorunlarının ardından İstanbul'a dönmedi. Yaşanan kriz uzun süren FIFA ve CAS tahkim davasına dönüşerek kulüp tarihinin en çok konuşulan oyuncu anlaşmazlıklarından biri oldu.",
+          link: "https://www.yenisafak.com/arsiv/2003/agustos/21/s02.html"
+        },
+        {
+          gorsel: "resimler/galatasaray-kupa-2005.svg",
+          baslik: "5-1'lik Türkiye Kupası Finali Yenilgisi (Mayıs 2005)",
+          metin: "11 Mayıs 2005'te Atatürk Olimpiyat Stadı'nda oynanan Türkiye Kupası finalinde Galatasaray'a 5-1 yenilmek, dönemin en ağır derbi skorlarından biri olarak kayıtlara geçti. Ligde şampiyonluğa koşulan sezonda gelen bu farklı mağlubiyet camiada büyük tepki yarattı.",
+          link: "https://www.galatasaray.org/haber/futbol/tarihte-bugun-galatasaray-5-1-fenerbahce/32402"
+        },
+        {
+          gorsel: "resimler/denizlispor-2006.svg",
+          baslik: "Denizlispor Maçı ve Kaçan Şampiyonluk (Mayıs 2006)",
+          metin: "2005-06 sezonunun son haftasında Denizlispor ile 1-1 berabere kalınarak şampiyonluk Galatasaray'a kaptırıldı. Sahaya atılan maddeler nedeniyle 16 dakika uzatılan maçta yaşanan büyük kırılma sonrası takım içi moral çöktü ve teknik direktör Christoph Daum ile ilk dönem sona erdi.",
+          link: "https://www.hurriyet.com.tr/sporarena/denizlide-yikildilar-1-1-4414624"
+        },
+        {
+          gorsel: "resimler/tuncay-rustu-2007.svg",
+          baslik: "Tuncay Şanlı ve Rüştü Reçber'in Bedelsiz Ayrılıkları (Haziran 2007)",
+          metin: "100. yıl şampiyonluğunun hemen ardından, 2007 yazında sözleşmesi biten Tuncay Şanlı'nın Middlesbrough'a, kaleci Rüştü Reçber'in ise Beşiktaş'a bonservissiz gitmesi ve Tuncay'ın transferinin basından öğrenilmesi büyük tartışma yarattı.",
+          link: "https://www.hurriyet.com.tr/sporarena/yonetim-tuncay-i-neden-sildi-6807553"
+        },
+        {
+          gorsel: "resimler/stephen-appiah-2008.svg",
+          baslik: "Stephen Appiah'ın Sakatlık ve Sözleşme Krizi (2007-2008)",
+          metin: "Orta saha oyuncusu Stephen Appiah'ın ciddi sakatlık sürecinin ardından tedavi ve sözleşme şartları konusunda yönetimle anlaşmazlık büyüdü. Oyuncunun sözleşmesini tek taraflı feshetmesi üzerine konu FIFA'ya taşındı ve tazminat kararıyla sonuçlandı.",
+          link: "https://m.haber7.com/spor/haber/375358-fifa-stephan-apppiah-kararini-verdi"
+        },
+        {
+          gorsel: "resimler/zico-2008.svg",
+          baslik: "Arthur Zico ile Çeyrek Final Sonrası Ayrılık (Haziran 2008)",
+          metin: "Fenerbahçe'ye 2007-08 sezonunda tarihinin ilk Şampiyonlar Ligi çeyrek finalini oynatan Arthur Zico ile yollar ayrıldı. İlerleyen yıllarda Zico'nun soyunma odasına müdahale iddiaları ve Aziz Yıldırım'ın sert yalanlamaları da ayrılık polemiğini yeniden gündeme taşıdı.",
+          link: "https://www.ntv.com.tr/spor/yildirimdan-zicoya-yalanlama,LEGkRAQGLECGnhvWVlvMBQ"
+        },
+        {
+          gorsel: "resimler/aragones-guiza-2008.svg",
+          baslik: "Luis Aragonés ve Güiza Dönemi (2008-2009)",
+          metin: "Zico'nun ayrılığı sonrası getirilen İspanyol teknik direktör Luis Aragonés ve yüksek bonservis beklentisiyle alınan Daniel Güiza büyük hayal kırıklığı yarattı. Beklenen başarı gelmeyince Mayıs 2009'da Aragonés ile yollar ayrıldı.",
+          link: "https://www.milliyet.com.tr/skorer/aragones-ile-yollar-ayrildi-1094892"
+        },
+        {
+          gorsel: "resimler/bilica-penalti-2010.svg",
+          baslik: "Fabio Bilica'nın Penaltı Noktasını Kazması (Nisan 2010)",
+          metin: "Nisan 2010'daki Fenerbahçe-Beşiktaş derbisinde penaltı kararı sonrası savunma oyuncusu Fabio Bilica'nın kramponlarıyla penaltı noktasını kazması büyük tepki topladı. Bobô'nun kaçırdığı penaltının ardından görüntü sportmenlik dışı hareket tartışmasıyla gündeme damga vurdu.",
+          link: "https://beinsports.com.tr/haber/bilica-kazdi-penalti-kacti"
+        },
+        {
+          gorsel: "resimler/yanlis-anons-2010.svg",
+          baslik: "Yanlış Anons ve Statta Yaşanan Kaos (Mayıs 2010)",
+          metin: "2009-10 sezonunun son haftasında Trabzonspor ile 1-1 biten karşılaşmanın sonunda statta Bursaspor maçına dair yanlış skor anonsu yapıldı. Sevinç için sahaya inen taraftarlar gerçeği öğrenince büyük karmaşa yaşandı; anonsçu Hakan Bingöl savcılıkta ifade verdi.",
+          link: "https://beinsports.com.tr/haber/iste-o-anonscu"
+        },
+        {
+          gorsel: "resimler/christoph-daum-2010.svg",
+          baslik: "Christoph Daum ve 2010 Ayrılık Krizi (Haziran 2010)",
+          metin: "2009-10 sezonunun son haftasında kaçan şampiyonluğun ardından Christoph Daum ile yönetim arasındaki güven koptu. Alman basınına göre 2,3 milyon euro tazminatla sonuçlanan sancılı ayrılık ve yardımcılarının görevden alınma biçimi uzun süre medyada tartışıldı.",
+          link: "https://www.hurriyet.com.tr/avrupa/daum-fenerbahce-den-ayrildi-610265"
+        },
+        {
+          gorsel: "resimler/young-boys-paok-2010.svg",
+          baslik: "Young Boys ve PAOK'a Erken Avrupa Vedası (Ağustos 2010)",
+          metin: "2010-11 sezonunun başında Fenerbahçe önce Şampiyonlar Ligi üçüncü ön eleme rövanşında evinde Young Boys'a 1-0 yenilerek elendi; hemen ardından UEFA Avrupa Ligi play-off turunda da PAOK'a takılarak Avrupa'ya erken veda etti.",
+          link: "https://beyazgazete.com/haber/2010/8/5/fenerbahce-young-boys-1-0-sona-erdi-fenerbahce-elendi-262635.html"
+        },
+        {
+          gorsel: "resimler/emre-zokora-2012.svg",
+          baslik: "Emre Belözoğlu – Didier Zokora Saha İçi Gerilimi (Nisan 2012)",
+          metin: "15 Nisan 2012'deki Fenerbahçe-Trabzonspor maçında Emre Belözoğlu'nun Didier Zokora'ya yönelik sözleri sonrası ırkçılık tartışması patlak verdi. PFDK'dan 2 maç men cezası çıkan olay, rövanş maçındaki sert müdahaleye ve 2014'te 'alenen hakaret'ten verilen ertelenmiş hapis cezasına kadar uzandı.",
+          link: "https://www.nefes.com.tr/emre-belozogluna-attigi-tekme-olay-olmustu-zokoradan-yillar-sonra-gelen-itiraf-173349"
+        },
+        {
+          gorsel: "resimler/super-final-2012.svg",
+          baslik: "Süper Final Derbisi ve Kupa Gecesi Olayları (Mayıs 2012)",
+          metin: "12 Mayıs 2012'deki Süper Final son maçında Kadıköy'de Galatasaray ile 0-0 berabere kalınmasının ardından ezeli rakip kupayı Fenerbahçe sahasında kaldırdı. Çıkan saha olayları sonrası Fenerbahçe'ye 5 maç seyircisiz oynama ve para cezası verildi.",
+          link: "https://www.ntv.com.tr/sporskor/derbilerdeki-cezalarin-faturasi-agir-oluyor-1747771"
+        },
+        {
+          gorsel: "resimler/alex-de-souza-2012.svg",
+          baslik: "Alex de Souza'nın Olaylı Ayrılığı (Ekim 2012)",
+          metin: "2012-13 sezonunun başında kadro dışı bırakılan kaptan Alex de Souza'nın kulüple olan sözleşmesi 1 Ekim 2012'de feshedildi. Kaptanın vedası ve taraftar tepkileri Aziz Yıldırım döneminin en büyük saha içi ve tribün krizlerinden biri olarak medyaya yansıdı.",
+          link: "https://www.hurriyet.com.tr/sporarena/alexin-sozlesmesi-fesh-edildi-21599094"
+        },
+        {
+          gorsel: "resimler/aykut-kocaman-2012.svg",
+          baslik: "Aykut Kocaman'ın Canlı Yayında İstifası ve Ayrılığı (Aralık 2012 – Mayıs 2013)",
+          metin: "Aralık 2012'deki 3-1'lik Kardemir Karabükspor yenilgisinin ardından teknik direktör Aykut Kocaman basın toplantısında istifa ettiğini açıkladı; yönetimin devreye girmesiyle dönse de sezon sonunda görevini bıraktı.",
+          link: "https://www.hurriyet.com.tr/sporarena/aykut-kocaman-istifa-etti-22216809"
+        },
+        {
+          gorsel: "resimler/ersun-yanal-2014.svg",
+          baslik: "Ersun Yanal ve Sızdırılan Kayıt Krizi (Ağustos 2014)",
+          metin: "2013-14 sezonunun şampiyon teknik direktörü Ersun Yanal ile yönetim arasında yaz döneminde gerilim tırmandı. Basına sızan ses kaydı ve Aziz Yıldırım'ın Yanal'ın disiplini ile özel hayatına ilişkin ifadeleri gündeme damga vurdu; Yanal yeni sezon öncesi istifa etti.",
+          link: "https://www.fanatik.com.tr/fenerbahce/skandal-ses-kaydi-381224"
+        },
+        {
+          gorsel: "resimler/emenike-derbi-2015.svg",
+          baslik: "Emenike'nin Derbide Formasını Çıkarması (Mart 2015)",
+          metin: "Mart 2015'teki Beşiktaş derbisinde taraftar tepkisine sinirlenen Emmanuel Emenike, maç devam ederken formasını çıkarıp saha kenarına yürüdü. Olay Türkiye'nin yanı sıra dış basında da geniş yankı buldu.",
+          link: "https://www.eurosport.com.tr/futbol/super-lig/2014-2015/emenike-nin-formasini-cikarmasi-dis-basinda-da-yanki-buldu_sto4650840/story.shtml"
+        },
+        {
+          gorsel: "resimler/terraneo-emre-2015.svg",
+          baslik: "Giuliano Terraneo Dönemi ve Emre Belözoğlu'nun Ayrılığı (2015-2016)",
+          metin: "2015 yazında sportif direktörlüğe getirilen Giuliano Terraneo, sözleşmesi biten Emre Belözoğlu için olumsuz teknik rapor vererek ayrılık sürecini başlattı. Bu karar taraftarlarda büyük tepki yarattı ve Terraneo dönemi de uzun ömürlü olmadı.",
+          link: "https://www.hurriyet.com.tr/sporarena/fenerbahcede-emre-belozoglu-depremi-29397864"
+        },
+        {
+          gorsel: "resimler/gokhan-caner-2016.svg",
+          baslik: "Caner Erkin ve Gökhan Gönül'ün Ayrılıkları (Nisan – Haziran 2016)",
+          metin: "2016 baharı ve yazında Caner Erkin'in derbi öncesi kadro dışı bırakılması, ardından sözleşmesi biten Gökhan Gönül'ün yönetim ve menajer krizinin gölgesinde Beşiktaş'a imza atarak veda mesajında kulübü ve taraftarı anmaması camiada büyük tepki çekti.",
+          link: "https://www.hurriyet.com.tr/sporarena/gokhan-gonul-besiktasa-nasil-gitti-40125289"
+        },
+        {
+          gorsel: "resimler/pereira-van-persie-2016.svg",
+          baslik: "Vítor Pereira, Van Persie Krizi ve Monaco Elenmesi (2015 – Ağustos 2016)",
+          metin: "Tarihinin en pahalı kadrolarından biriyle sezonu kupasız kapatan Fenerbahçe'de Robin van Persie krizi ve Ağustos 2016'daki Monaco elenmesi sonrası Vítor Pereira ile yollar ayrıldı; yaklaşık 4 milyon euro tutarındaki tazminat süreci gündemde kaldı.",
+          link: "https://www.hurriyet.com.tr/sporarena/fenerbahcede-pereira-donemi-bitti-40189582"
+        },
+        {
+          gorsel: "resimler/dick-advocaat-2017.svg",
+          baslik: "Dick Advocaat'ın 'Kadro Yetersiz' Çıkışları (2016-2017)",
+          metin: "2016-17 sezonunda teknik direktör Dick Advocaat'ın basın toplantılarında sık sık takımdaki birçok oyuncunun yetersiz olduğunu dile getirmesi, saha içi performanstan çok kadro planlamasına yönelik tartışmaları alevlendirdi.",
+          link: "https://www.sabah.com.tr/yazarlar/spor/urundul/2017/02/14/basarisiz"
+        },
+        {
+          gorsel: "resimler/vardar-2017.svg",
+          baslik: "FK Vardar'a Eleniş ve Erken Avrupa Vedası (Ağustos 2017)",
+          metin: "24 Ağustos 2017'de Kadıköy'de oynanan UEFA Avrupa Ligi play-off rövanşında FK Vardar'a 2-1 yenilen Fenerbahçe Avrupa'dan elendi. Maç sonu tribün protestoları ve yönetim eleştirileri zirveye çıktı.",
+          link: "https://www.milliyet.com.tr/skorer/fenerbahce-vardar-skopje-1-2-iste-macin-ozeti-ve-golleri-2508060"
+        },
+        {
+          gorsel: "resimler/akhisarspor-kupa-2018.svg",
+          baslik: "Akhisarspor Kupa Finali Yenilgisi ve 4 Yıllık Kupa Hasreti (Mayıs 2018)",
+          metin: "10 Mayıs 2018'de Diyarbakır'da oynanan 56. Ziraat Türkiye Kupası finalinde Teleset Mobilya Akhisarspor'a 3-2 yenilmek, Aziz Yıldırım döneminin futboldaki son büyük kırılması ve kupasız kapanan 4. sezon oldu.",
+          link: "https://www.tff.org/default.aspx?pageID=267&ftxtID=29203"
+        },
+        {
+          gorsel: "resimler/besiktas-hakem-cikisi-2026.svg",
+          baslik: "Beşiktaş Yenilgisi ve 'Ligleri 1 Sene Erteleyin' Çıkışı (Eylül 2026)",
+          metin: "5 Eylül 2026'da Kadıköy'de Beşiktaş'a 2-1 yenilen Fenerbahçe'de Aziz Yıldırım maç sonrası hakemler için 'Bu hakemler yeteneksiz, ince ince doğruyor' diyerek liglerin gerekirse 1 yıl ertelenmesini istedi. Yorumcuları da sertçe hedef alan Yıldırım, aynı konuşmada takımın iyi oynamadığını kabul edip taraftardan özür diledi.",
+          link: "https://www.fenerbahce.org/haberler/futbol/2026/9/baskanimiz-aziz-yildirim-dan-hakem-kararlarina-tepki"
+        },
+        {
+          gorsel: "resimler/ismail-kartal-roma-istifa-2026.svg",
+          baslik: "Roma Maçı Sonrası İlk İstifa ve 'Benden Başkası Gönderemez' Çıkışı (Eylül 2026)",
+          metin: "10 Eylül 2026'da Şampiyonlar Ligi'ndeki 1-1'lik Roma maçının ardından İsmail Kartal basın toplantısında ani bir kararla istifa etti. Aziz Yıldırım istifadan haberi olmadığını söyleyip kararı kabul etmedi ve 'Ben gidene kadar İsmail Kartal teknik direktördür, buradan ayrılamaz. Ben de 30 tane ilaç alıyorum' diyerek medyaya yüklendi.",
+          link: "https://www.fenerbahce.org/haberler/futbol/2026/9/baskanimiz-aziz-yildirim-ismail-kartal-gorevinin-basindadir"
+        },
+        {
+          gorsel: "resimler/aston-villa-6-0-2026.svg",
+          baslik: "Aston Villa'dan Tarihi 6-0'lık Yenilgi (Ekim 2026)",
+          metin: "14 Ekim 2026'da Şampiyonlar Ligi deplasmanında Aston Villa'ya 6-0 mağlup olundu (ilk yarı 3-0). Maç sonrası savunma oyuncusu Milan Skriniar sonucu 'utanç verici' olarak nitelendirdi. Spor yazarları ise Aziz Yıldırım'ın İsmail Kartal konusundaki ısrarını ve devre arasında değişiklik yapılmamasını sert sözlerle eleştirdi.",
+          link: "https://www.ntvspor.net/futbol/galeri-6-0-sonrasi-flas-aciklama-geldi-saklanmamaliyiz-utanc-verici-431303"
+        },
+        {
+          gorsel: "resimler/ismail-kartal-istifa-kuyt-2026.svg",
+          baslik: "Galatasaray Yenilgisi, İsmail Kartal'ın Ayrılığı ve Kuyt Kararı (Ekim 2026)",
+          metin: "Beşiktaş yenilgisi ve 6-0'lık Aston Villa bozgununun ardından 26 Ekim 2026'da deplasmanda Galatasaray'a 2-1 kaybedildi. İki gün sonra (28 Ekim 2026) yönetim bu kez İsmail Kartal'ın istifasını kabul etmek zorunda kaldı ve geçici olarak yardımcı antrenör Dirk Kuyt'ı görevlendirdi.",
+          link: "https://www.milliyet.com.tr/skorer/fenerbahcede-ismail-kartal-sonrasi-dirk-kuyt-karari-7689008"
+        },
+        {
+          gorsel: "resimler/emre-belozoglu-2026.svg",
+          baslik: "Sezon Ortasında 3. İsim: Emre Belözoğlu (Kasım 2026)",
+          metin: "İsmail Kartal ve geçici olarak takımı devralan Dirk Kuyt'ın ardından 3 Kasım 2026'da Kasımpaşa'da görev yapan Emre Belözoğlu ile 1,5 yıllık sözleşme imzalandı. Henüz sezonun ilk yarısı bitmeden kulübede yaşanan bu üçüncü görev değişimi, yaz dönemindeki teknik ekip planlamasına yönelik eleştirileri büyüttü.",
+          link: "https://www.ntv.com.tr/sporskor/galeri-fenerbahcede-emre-belozoglu-donemi-1749257"
+        },
+        {
+          gorsel: "resimler/talisca-ayrilik-2026.svg",
+          baslik: "Anderson Talisca'nın Ayrılığı ve 'Vefasızlık' Tepkisi (Kasım–Aralık 2026)",
+          metin: "El-Cezire'ye giden Anderson Talisca'nın ayrılık süreci camiada tartışma yarattı. Kasım ayında Ersun Yanal'ın açıklamalarına yorum yaparak gündem olan Talisca için Aralık 2026'da Acun Ilıcalı, 'Alex nasıl gittiyse Talisca da öyle gitti, hüngür hüngür ağladı, yerine isim alınmadan gönderildi' sözleriyle Aziz Yıldırım yönetimini eleştirdi.",
+          link: "https://haberiniz.com.tr/acundan-talisca-ayriligina-dair-ilk-aciklama-aziz-yildirim-yonetimine-elestiri"
+        },
+        {
+          gorsel: "resimler/asensio-lukaku-6-sira-2026.svg",
+          baslik: "Devre Arasında 6. Sıra, Lukaku ve Asensio Krizi (Aralık 2026)",
+          metin: "18 Aralık 2026'daki 0-0'lık Kasımpaşa beraberliğiyle ilk 16 haftayı 28 puanla 6. sırada kapatan Fenerbahçe, lider Galatasaray'ın 11 puan gerisinde kaldı. 22–25 Aralık haberlerine göre yönetim ve Emre Belözoğlu kadroda büyük operasyona hazırlanıyor; taraftarın tepki gösterdiği Lukaku'nun geleceği tartışılırken, sadece 8 maç oynayan Marco Asensio'nun da (2028'e kadar sözleşmesine rağmen) lig kadrosu dışında kalabileceği ve 7 civarı ayrılık yaşanabileceği iddia edildi.",
+          link: "https://www.hurriyet.com.tr/sporarena/fenerbahcede-3-ayrilik-asensioda-karar-43424924"
+        }
+      ],
+      "SAHA DIŞI OLAYLAR": [
+        {
+          gorsel: "resimler/secim-1998-vefa-kucuk.svg",
+          baslik: "1 Oy Farkla Seçim ve İtiraz Tartışmaları (Şubat 1998)",
+          metin: "1998 başkanlık seçiminde Vefa Küçük'e karşı yalnızca 1 oy farkla kazanan Aziz Yıldırım dönemi tartışmalı başladı; 2000 kongresinde ise 2.657'ye karşı 1.980 oyla yeniden seçilerek bu farkı 677 oya çıkardı.",
+          link: "https://www.hurriyet.com.tr/sporarena/yildirim-fark-atti-39134912"
+        },
+        {
+          gorsel: "resimler/ali-sen-polemigi.svg",
+          baslik: "Eski Başkan Ali Şen ile Polemikler (2000'ler–2010)",
+          metin: "Eski başkan Ali Şen ile Aziz Yıldırım arasında yıllara yayılan karşılıklı demeçler ve kırgınlıklar medyaya sık sık yansıdı; Eylül 2010'daki 'düğüne gelmesin demedim' açıklaması da bu sürtüşmenin bilinen başlıklarından biri oldu.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirimdan-ali-sen-aciklamasi-15843117"
+        },
+        {
+          gorsel: "resimler/sadettin-saran-ihrac.svg",
+          baslik: "Sadettin Saran'ın Kulüpten İhracı ve Yargı Süreci (2004–2015)",
+          metin: "Yönetimden ayrıldıktan sonra muhalif kimliğiyle öne çıkan Sadettin Saran kulüp üyeliğinden ihraç edildi. Haksız ihraç davasını mahkemede iki kez kazanıp Yargıtay onayı almasına rağmen Aziz Yıldırım'ın tekrarlanan temyiz itirazlarıyla kongrede adaylığı engellendi.",
+          link: "https://www.hurriyet.com.tr/sporarena/sadettin-saran-yine-kazandi-aziz-yildirim-yine-itiraz-etti-29390158"
+        },
+        {
+          gorsel: "resimler/birakiyorum-donusu-2006.svg",
+          baslik: "'Bırakıyorum' Açıklaması ve Kısa Süre Sonra Geri Dönüş (Mayıs–Haziran 2006)",
+          metin: "Mayıs 2006'da Denizlispor maçının ardından 'Bırakacağım, birincisi gibi olmayacak, bir daha geri dönmeyeceğim' diyen Aziz Yıldırım'ın kısa süre sonra yeniden başkanlığa dönmesi spor basınında ağır eleştirilere konu oldu.",
+          link: "https://www.hurriyet.com.tr/yazarlar/erman-toroglu/yildirim-aciklamali-4513527"
+        },
+        {
+          gorsel: "resimler/haluk-ulusoy-tff-2006.svg",
+          baslik: "Haluk Ulusoy Federasyonu ile Sert TFF Polemikleri (2006–2008)",
+          metin: "2006'da TFF Başkanı Haluk Ulusoy'u mali kurulda devirme çıkışları Türk futbolunda büyük tartışma yarattı; İlhan Cavcav gibi kulüp başkanları bu gerilime sert tepki gösterdi.",
+          link: "https://www.hurriyet.com.tr/sporarena/cavcav-yildirim-istifa-etsin-4251397"
+        },
+        {
+          gorsel: "resimler/medya-akreditasyon-yasagi.svg",
+          baslik: "Gazetecilere Akreditasyon Yasakları ve Medya Sansürü Tartışmaları (2000'ler–2010'lar)",
+          metin: "Yönetimin basınla yaşadığı gerilimlerin sonucunda bazı gazetecilerin Kadıköy'deki maçlara ve tesislere akreditasyonları engellendi; derbilerde dahi süren yasaklar basın özgürlüğü tartışmalarını büyüttü.",
+          link: "https://www.hurriyet.com.tr/sporarena/akreditasyon-yasagi-derbide-de-surdu-40005874"
+        },
+        {
+          gorsel: "resimler/secim-2009-sadan-kalkavan.svg",
+          baslik: "2009 Kongresi: Şadan Kalkavan Polemiği ve '3 Yıl Üst Üste' Sözü (Mayıs 2009)",
+          metin: "Mayıs 2009 başkanlık kongresinde rakip aday Şadan Kalkavan ile kürsüden sert suçlamalar yaşandı; Aziz Yıldırım'ın '3 yıl üst üste şampiyonluk' hedefi ve sözü sonraki sezonlarda kupaların kaçmasıyla sık sık eleştirildi.",
+          link: "https://www.hurriyet.com.tr/sporarena/sadan-kalkavan-teneke-kupayi-bile-alamadik-11711176"
+        },
+        {
+          gorsel: "resimler/trabzonspor-kupa-polemigi.svg",
+          baslik: "Trabzonspor Yönetimleriyle Bitmeyen Kupa Polemikleri (2010–2014)",
+          metin: "2010-11 şampiyonluk kupası üzerinden Trabzonspor yönetimi ve Başkan İbrahim Hacıosmanoğlu'nun 'Ya o kupayı alacağız ya da o kupa bizi' çıkışlarıyla yıllara yayılan en gergin kulüpler arası polemik yaşandı.",
+          link: "https://www.hurriyet.com.tr/sporarena/ibrahim-haciosmanoglu-ya-o-kupayi-alacagiz-ya-da-o-kupa-bizi-24604378"
+        },
+        {
+          gorsel: "resimler/3-temmuz-uefa-men.svg",
+          baslik: "3 Temmuz Süreci, UEFA Men Cezası ve Kulüp İmajı Krizi (2011–2014)",
+          metin: "3 Temmuz 2011 sürecinin ardından CAS, UEFA'nın Fenerbahçe'ye verdiği 2 yıllık Avrupa kupalarından men cezasını onadı. Bu karar kulübün gelirlerine, transfer gücüne ve uluslararası imajına ağır bir darbe vurdu.",
+          link: "https://www.hurriyet.com.tr/sporarena/iste-casin-fenerbahce-karari-24602495"
+        },
+        {
+          gorsel: "resimler/yayin-kurulusu-boykotu.svg",
+          baslik: "Yayıncı Kuruluş ve Spor Yorumcularıyla Boykot Krizleri (2008–2015)",
+          metin: "Aziz Yıldırım yönetimi, eleştirel yorum ve yayın politikaları nedeniyle yayıncı kuruluş Lig TV ile spor yazarlarına karşı sık sık boykot ve sert resmi açıklama yöntemine başvurdu.",
+          link: "https://www.milliyet.com.tr/skorer/fenerbahceden-hincal-uluca-sert-yanit-505247"
+        },
+        {
+          gorsel: "resimler/unal-aysal-polemigi.svg",
+          baslik: "Ünal Aysal ve Galatasaray Yönetimiyle Sert Söz Düelloları (2012–2014)",
+          metin: "Galatasaray Başkanı Ünal Aysal ile girilen karşılıklı bildiriler ve maç imaları üzerinden yürüyen sert açıklamalar, iki kulüp arasındaki gerilimi uzun süre saha dışına taşıdı.",
+          link: "https://www.hurriyet.com.tr/sporarena/unal-aysaldan-aziz-yildirima-sert-yanit-19944100"
+        },
+        {
+          gorsel: "resimler/sike-cikisi-2013.svg",
+          baslik: "'Şike Yaptıysam Fenerbahçe İçin Yaptım' Çıkışı (Temmuz 2012)",
+          metin: "2 Temmuz 2012'deki tahliyesinin ardından sessizliğini bozan Aziz Yıldırım'ın kullandığı 'Ben şike yaptıysam Fenerbahçe için yaptım' ifadesi, bağlamı ve tepki niteliği tartışılsa da yıllarca en çok alıntılanan gaflarından biri olarak kaldı.",
+          link: "https://www.egedesonsoz.com/sessizligini-bozdu-serefsiz-degiliz-sike-yapmadik"
+        },
+        {
+          gorsel: "resimler/secim-2013-aydinlar.svg",
+          baslik: "2013 Seçimi: Mehmet Ali Aydınlar ile Gergin Kongre (Kasım 2013)",
+          metin: "2–3 Kasım 2013'te gerçekleştirilen ve kulüp tarihinin en yüksek katılımlı kongrelerinden biri olan seçimde Aziz Yıldırım, Mehmet Ali Aydınlar'a karşı 6.821 oyla yeniden başkan seçildi; yarış boyunca 3 Temmuz ve UEFA süreçleri üzerinden sert suçlamalar yaşandı.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirim-baskanlikta-20-yilini-geride-birakiyor-40741472"
+        },
+        {
+          gorsel: "resimler/gfb-parali-kopekler.svg",
+          baslik: "GFB ve Taraftar Gruplarıyla Büyük Kopuş: 'Paralı Köpekler' Krizi (Mayıs 2014)",
+          metin: "Mayıs 2014'teki şampiyonluk kutlamasında Alex de Souza tezahüratları üzerine GFB grubuna 'Terbiyesizler, ahlaksızlar, paralı köpekler, sizi bir daha stada sokmam' diye bağıran Aziz Yıldırım, tribün gruplarıyla tarihinin en ağır kopuşunu yaşadı.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirim-parali-kopekler-ahlaksizlar-26399437"
+        },
+        {
+          gorsel: "resimler/basketbol-finali-2014.svg",
+          baslik: "Basketbol Finalinde 7. Maç Krizi ve Sahaya Çıkmama Olayı (Haziran 2014)",
+          metin: "2014 Beko Basketbol Ligi final serisinin son maçında TBF kararları ve salon gerginliği zirveye çıktı; 19 Haziran 2014'te Galatasaray Liv Hospital 7. maça çıkmama kararı alınca mücadele tatil edildi ve şampiyon Fenerbahçe Ülker ilan edildi.",
+          link: "https://www.aa.com.tr/tr/spor/galatasaray-liv-hospital-maca-cikmadi/149661"
+        },
+        {
+          gorsel: "resimler/bir-milyon-uye-2014.svg",
+          baslik: "'Hedef 1 Milyon Üye' Vaadi ve Tartışmalar (2014–2017)",
+          metin: "Ekim 2014'te dev gelir vaadiyle duyurulan 'Hedef 1 Milyon Üye' projesi daha ilk günlerden üye sayısı ve gerçekçilik tartışmalarına konu oldu; ilerleyen yıllarda hedeflenen rakamların çok uzağında kalmasıyla eleştirildi.",
+          link: "https://www.hurriyet.com.tr/sporarena/1-milyon-fark-olur-sonra-27495619"
+        },
+        {
+          gorsel: "resimler/secim-2015-hulusi-belgu.svg",
+          baslik: "2015 Genel Kurulu ve Hulusi Belgü ile Sert Tartışmalar (Mayıs 2015)",
+          metin: "Mayıs 2015'teki Olağan Genel Kurul döneminde başkanlığa aday olan kongre üyesi Hulusi Belgü ile Aziz Yıldırım arasında çok sert karşılıklı suçlamalar ve basın açıklamaları yaşandı.",
+          link: "https://www.hurriyet.com.tr/sporarena/hulusi-belgu-aziz-yildirimin-iddialarina-yanit-verdi-29121999"
+        },
+        {
+          gorsel: "resimler/kombine-iptal-protestolar.svg",
+          baslik: "Kombine ve Bilet Yasakları ile Tribün Protestoları (2014–2018)",
+          metin: "Şampiyonluk kutlamasında tepki gösteren GFB grubuna bilet ve kombine satılmayacağının açıklanmasıyla başlayan yasak süreci, sonraki sezonlarda kombine ve muhalif tribün tartışmalarını büyüttü.",
+          link: "https://www.hurriyet.com.tr/sporarena/protestoculara-bilet-de-yok-kombine-de-26406205"
+        },
+        {
+          gorsel: "resimler/fikret-orman-polemigi.svg",
+          baslik: "Fikret Orman ve Beşiktaş Yönetimiyle Sert Polemikler (2016–2018)",
+          metin: "Gökhan Gönül transferi ve karşılıklı açıklamalar üzerinden Aziz Yıldırım ile Beşiktaş Başkanı Fikret Orman arasında gerginlik yaşandı; Orman, Yıldırım'ın sözlerine yanıt vermek istemediğini kamuoyuna duyurdu.",
+          link: "https://www.memurpostasi.com/amp/haber/8158977/fikret-orman-resmen-acikladi-gokhan-gonul"
+        },
+        {
+          gorsel: "resimler/senol-gunes-olayi-2018.svg",
+          baslik: "Kupa Derbisinde Şenol Güneş Olayı ve Yargı Süreci (Nisan 2018)",
+          metin: "19 Nisan 2018'deki Fenerbahçe-Beşiktaş Türkiye Kupası yarı finalinde tribünden atılan cismin Beşiktaş Teknik Direktörü Şenol Güneş'in başına isabet ederek yaralanmasına yol açması sonucu maç tatil edildi; olaylara ilişkin 46 sanık hakim karşısına çıktı.",
+          link: "https://www.aa.com.tr/tr/futbol/fenerbahce-besiktas-derbisindeki-olaylarin-saniklari-hakim-karsisinda/1515230"
+        },
+        {
+          gorsel: "resimler/secim-2018-ali-koc.svg",
+          baslik: "2018 Seçimi: Ali Koç Karşısında Tarihi Fark (Haziran 2018)",
+          metin: "3 Haziran 2018'deki Olağan Seçimli Genel Kurul'da 20 yıllık başkanlık dönemi sona erdi; Ali Koç 16.092 oyla başkan seçilirken Aziz Yıldırım 4.644 oyda kaldı.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirim-fenerbahcede-13-kez-baskanliga-secildi-43197102"
+        },
+        {
+          gorsel: "resimler/borc-mirasi-2018.svg",
+          baslik: "612 Milyon Euro Borç Tartışması ve Mali Miras (Haziran 2018)",
+          metin: "2018'deki devir teslimin ardından açıklanan mali tablolarda yönetim kurulu üyesi Burhan Karaçam, Aziz Yıldırım döneminden döviz cinsinden 612 milyon euro borç, 300 milyon dolar kısa döviz pozisyonu riski ve 1 milyar 841 milyon lira zarar kaldığını duyurdu.",
+          link: "https://m.superfb.com/futbol/aziz-yildirim-doneminden-612-milyon-euro-borc-kaldiSXHBQ128608SXQ"
+        },
+        {
+          gorsel: "resimler/uefa-ceza-2026.svg",
+          baslik: "UEFA'dan 7 Milyon Euro Ceza ve Ali Koç Polemiği (Temmuz–Eylül 2026)",
+          metin: "Temmuz 2026'da UEFA'nın Finansal Fair Play ve harcama limiti ihlali gerekçesiyle verdiği 7 milyon euro ceza (Aziz Yıldırım'a göre ilk olarak 11 milyon euro kesilip itirazla 7 milyona indi) eski ve yeni yönetimler arasında suçlama savaşına dönüştü. Kerem Aktürkoğlu transferi üzerinden yapılan şikâyetin tetiklediği cezada, Aziz Yıldırım cephesi Ali Koç ve Sadettin Saran dönemlerini işaret ederken, Ali Koç tarafı 2025 kongresinde Yıldırım'ın çağrısıyla reddedilen maddeleri sorumlu gösterdi.",
+          link: "https://www.evrensel.net/haber/5990749/uefa-cezasi-barisi-bozdu-ali-koc-ile-aziz-yildirim-in-arasina-373-milyon-lira-girdi"
+        },
+        {
+          gorsel: "resimler/olagan-genel-kurul-2026.svg",
+          baslik: "Gergin Genel Kurul: 'Parayı Yediniz!' ve İbra Çelişkisi (Eylül 2026)",
+          metin: "27 Eylül 2026'daki Olağan Genel Kurul'da Aziz Yıldırım, eski Sadettin Saran yöneticisi Orhan Demirel'e kürsüden 'Parayı yemişsiniz!' diye bağırarak salonda tansiyonu yükseltti. Önce 'Sizi ibra etmeyeceğim' diyen Yıldırım, aynı oturum içinde 'Sabah kızdım ama ibra edeceğim' diyerek geri adım attı. Eski yönetici İlker Alkun ise Yıldırım'ın 31 milyon euro borçla aldığı kulübü 612 milyon euro borçla bıraktığını hatırlatarak eleştirdi.",
+          link: "https://www.fanatik.com.tr/fenerbahce/live-fenerbahcede-gergin-kongre-aziz-yildirimdan-watkins-itirafi-ismail-kartala-mesaj-ve-transfer-sozleri-2639072"
+        },
+        {
+          gorsel: "resimler/dernekler-medya-kavgasi-2026.svg",
+          baslik: "Dernekler Toplantısı İddiası ve Gazeteciye Sert Bildiri (Kasım 2026)",
+          metin: "29 Kasım 2026'da derneklerle yapılan toplantının gergin başladığına dair haberler üzerine kulüpten zehir zemberek bir açıklama yayımlandı. Resmi açıklamada gazeteci Sercan Hamzaoğlu 'sözde gazeteci' ve 'algı operasyonu yapmakla' suçlandı; kulüp iletişim dili kamuoyunda yeniden kutuplaşma tartışması yarattı.",
+          link: "https://www.tgrthaber.com/spor/fenerbahceden-zehir-zemberek-aziz-yildirim-aciklamasi-acik-bir-manipulasyon-3374161"
+        },
+        {
+          gorsel: "resimler/baris-gokturk-istifa-2026.svg",
+          baslik: "Başkanvekili Barış Göktürk'ün Olaylı İstifası (Aralık 2026)",
+          metin: "Seçimde Aziz Yıldırım lehine adaylıktan çekilerek yönetime giren başkanvekili Barış Göktürk, 23 Aralık 2026'daki basın toplantısıyla görevinden istifa etti. Göktürk; locaların iptali, kombinelere el konulması, personel çıkarılması ve medyayla kavga gibi konularla birlik sözlerinin çiğnendiğini, futbol ve iletişimde etkisiz bırakıldığını, PFDK savunmasında kulüp hukukçularından destek alamayıp kendi avukatlarıyla A4 kağıdına savunma yazdığını ve İsmail Kartal, Talisca ile Lukaku kararlarına en sert itirazı kendisinin yaptığını açıkladı.",
+          link: "https://www.hurriyet.com.tr/sporarena/fenerbahce-yonetiminde-kriz-baskan-vekili-baris-gokturk-istifa-etti-43424325"
+        }
+      ],
+      "arsiv": [
+        {
+          tekSayfa: true,
+          baslik: "KAYNAKÇA",
+          metin: "Fenerbahçe SK\nGalatasaray SK\nTFF\nAnadolu Ajansı\nHürriyet\nMilliyet\nFanatik\nNTV\nNTV Spor\nbeIN SPORTS\nEurosport\nGoal\nSabah\nYeni Şafak\nEvrensel\nNefes\nTGRT Haber\nHaber 7\nİnternethaber\nBeyaz Gazete\nEgedesonsöz\nHaberiniz\nMemur Postası\nsuperFB"
+        }
+      ]
+    };
+
+    const kartlarAlani = document.querySelector(".kartlar");
+    const pencereArka = document.getElementById("pencere-arka");
+    const pencereSarma = document.querySelector(".pencere-sarma");
+    const pencereGorsel = document.getElementById("pencere-gorsel");
+    const pencereGorselYedek = document.getElementById("pencere-gorsel-yedek");
+    const pencereBaslik = document.getElementById("pencere-baslik");
+    const pencereMetin = document.getElementById("pencere-metin");
+    const pencereLink = document.getElementById("pencere-link");
+    const pencereSayac = document.getElementById("pencere-sayac");
+    const pencereOnceki = document.getElementById("pencere-onceki");
+    const pencereSonraki = document.getElementById("pencere-sonraki");
+    const pencereKapat = document.getElementById("pencere-kapat");
+
+    let aktifSlaytlar = [];
+    let aktifSira = 0;
+
+    function guvenliLink(url) {
+      const temiz = (url || "").trim();
+      if (temiz.startsWith("https://") || temiz.startsWith("http://")) {
+        return temiz;
+      }
+      return "";
+    }
+
+    function guvenliGorsel(yol) {
+      const temiz = (yol || "").trim();
+      const kucuk = temiz.toLowerCase();
+      if (!temiz || kucuk.startsWith("javascript:") || kucuk.startsWith("data:")) {
+        return "";
+      }
+      return temiz;
+    }
+
+    pencereGorsel.onload = () => {
+      if (pencereGorsel.getAttribute("src")) {
+        pencereGorsel.style.display = "block";
+        pencereGorselYedek.style.display = "none";
+      }
+    };
+
+    pencereGorsel.onerror = () => {
+      pencereGorsel.style.display = "none";
+      pencereGorselYedek.style.display = "flex";
+    };
+
+    function slaytGoster() {
+      const slayt = aktifSlaytlar[aktifSira];
+      if (!slayt) return;
+
+      pencereBaslik.textContent = slayt.baslik;
+      pencereMetin.textContent = slayt.metin;
+
+      // KAYNAKÇA gibi tek sayfalık pencerelerde görsel, oklar ve sayacı gizle
+      if (slayt.tekSayfa) {
+        pencereSarma.classList.add("tek-sayfa");
+        pencereGorsel.removeAttribute("src");
+        pencereGorsel.style.display = "none";
+        pencereLink.style.display = "none";
+        return;
+      }
+
+      pencereSarma.classList.remove("tek-sayfa");
+      pencereSayac.textContent = `${aktifSira + 1} / ${aktifSlaytlar.length}`;
+
+      const gorselYol = guvenliGorsel(slayt.gorsel);
+      pencereGorsel.style.display = "none";
+      pencereGorselYedek.style.display = "flex";
+
+      if (!gorselYol) {
+        pencereGorsel.removeAttribute("src");
+        pencereGorsel.alt = "";
+        pencereGorselYedek.textContent = "Görsel eklenmedi";
+      } else {
+        pencereGorselYedek.textContent = `Görsel eklenince burada görünür\n(${gorselYol})`;
+        if (
+          pencereGorsel.getAttribute("src") === gorselYol &&
+          pencereGorsel.complete &&
+          pencereGorsel.naturalWidth > 0
+        ) {
+          pencereGorsel.style.display = "block";
+          pencereGorselYedek.style.display = "none";
+        } else {
+          pencereGorsel.alt = slayt.baslik;
+          pencereGorsel.src = gorselYol;
+        }
+      }
+
+      const linkAdres = guvenliLink(slayt.link);
+      if (linkAdres) {
+        pencereLink.href = linkAdres;
+        pencereLink.textContent = "Kaynağa Git →";
+        pencereLink.style.display = "inline-block";
+      } else if (slayt.arama) {
+        pencereLink.href = "https://www.google.com/search?q=" + encodeURIComponent(slayt.arama);
+        pencereLink.textContent = "Haberlerde Ara →";
+        pencereLink.style.display = "inline-block";
+      } else {
+        pencereLink.style.display = "none";
+      }
+
+      const tekSlayt = aktifSlaytlar.length <= 1;
+      pencereOnceki.disabled = tekSlayt;
+      pencereSonraki.disabled = tekSlayt;
+    }
+
+    function pencereAc(kartId) {
+      const slaytlar = sabitIcerikler[kartId];
+      if (!slaytlar || slaytlar.length === 0) return;
+
+      aktifSlaytlar = slaytlar;
+      aktifSira = 0;
+      slaytGoster();
+      pencereArka.classList.add("acik");
+    }
+
+    function geriGit() {
+      if (aktifSlaytlar.length <= 1) return;
+      aktifSira = (aktifSira - 1 + aktifSlaytlar.length) % aktifSlaytlar.length;
+      slaytGoster();
+    }
+
+    function ileriGit() {
+      if (aktifSlaytlar.length <= 1) return;
+      aktifSira = (aktifSira + 1) % aktifSlaytlar.length;
+      slaytGoster();
+    }
+
+    function kapat() {
+      pencereArka.classList.remove("acik");
+    }
+
+    kartlarAlani.addEventListener("click", (olay) => {
+      const btn = olay.target.closest(".kart-btn");
+      if (!btn) return;
+      const kart = btn.closest(".kart");
+      if (!kart) return;
+      pencereAc(kart.id);
+    });
+
+    pencereOnceki.addEventListener("click", geriGit);
+    pencereSonraki.addEventListener("click", ileriGit);
+    pencereKapat.addEventListener("click", kapat);
+
+    pencereArka.addEventListener("click", (olay) => {
+      if (olay.target === pencereArka || olay.target === pencereSarma) {
+        kapat();
+      }
+    });
+
+    document.addEventListener("keydown", (olay) => {
+      if (!pencereArka.classList.contains("acik")) return;
+      if (olay.key === "Escape") kapat();
+      if (olay.key === "ArrowLeft") geriGit();
+      if (olay.key === "ArrowRight") ileriGit();
+    });
+  </script>
+
+</body>
+</html>
