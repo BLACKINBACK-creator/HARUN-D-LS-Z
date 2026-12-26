@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="only light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aziz Yıldırım Dönemi</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <header><div class="logo">AZİZ YILDIRIM DÖNEMİ</div><nav><button id="beste-btn" type="button" hidden>Besteler</button> <button id="tema-btn" type="button">Tema Değiştir</button></nav></header>
+  <h1>AZİZ YILDIRIM'IN TARTIŞMALI OLAYLARI</h1>
+  <p class="alt-yazi">Bir yılın çubuğuna bas, o yılın olaylarını ve şampiyonlarını gör. Alttaki sayı: o yıl biten sezonda kazanılan kupa.</p>
+  <main id="cizelge"></main>
+  <footer><span>© 2026</span><button id="kaynak-btn" type="button">Kaynakça</button></footer>
+  <dialog id="pencere" aria-labelledby="baslik"><div class="ust"><h2 id="baslik"></h2><button id="kapat" type="button" aria-label="Kapat">×</button></div><div id="icerik"></div></dialog>
+  <script>
+    const sabitIcerikler = {
+      "SAHA İÇİ OLAYLAR": [
+        {
+          baslik: "Alex de Souza'nın Olaylı Ayrılığı (Ekim 2012)",
+          metin: "2012-13 sezonunun başında kadro dışı bırakılan kaptan Alex de Souza'nın kulüple olan sözleşmesi 1 Ekim 2012'de feshedildi. Kaptanın vedası ve taraftar tepkileri Aziz Yıldırım döneminin en büyük saha içi ve tribün krizlerinden biri olarak medyaya yansıdı.",
+          link: "https://www.hurriyet.com.tr/sporarena/alexin-sozlesmesi-fesh-edildi-21599094"
+        },
+        {
+          baslik: "Beşiktaş Yenilgisi ve 'Ligleri 1 Sene Erteleyin' Çıkışı (Eylül 2026)",
+          metin: "5 Eylül 2026'da Kadıköy'de Beşiktaş'a 2-1 yenilen Fenerbahçe'de Aziz Yıldırım maç sonrası hakemler için 'Bu hakemler yeteneksiz, ince ince doğruyor' diyerek liglerin gerekirse 1 yıl ertelenmesini istedi. Yorumcuları da sertçe hedef alan Yıldırım, aynı konuşmada takımın iyi oynamadığını kabul edip taraftardan özür diledi.",
+          link: "https://www.fenerbahce.org/haberler/futbol/2026/9/baskanimiz-aziz-yildirim-dan-hakem-kararlarina-tepki"
+        },
+        {
+          baslik: "Roma Maçı Sonrası İlk İstifa ve 'Benden Başkası Gönderemez' Çıkışı (Eylül 2026)",
+          metin: "10 Eylül 2026'da Şampiyonlar Ligi'ndeki 1-1'lik Roma maçının ardından İsmail Kartal basın toplantısında ani bir kararla istifa etti. Aziz Yıldırım istifadan haberi olmadığını söyleyerek kararı kabul etmedi.",
+          link: "https://www.fenerbahce.org/haberler/futbol/2026/9/baskanimiz-aziz-yildirim-ismail-kartal-gorevinin-basindadir"
+        },
+      ],
+      "SAHA DIŞI OLAYLAR": [
+        {
+          baslik: "Şampiyonluk Kutlamasında Alex Tezahüratlarına Sert Çıkış (2014)",
+          metin: "Şampiyonluk kutlamalarında yapılan Alex tezahüratlarının ardından Aziz Yıldırım sert açıklamalarda bulundu. Genç Fenerbahçeliler grubu resmi açıklamasıyla bu konuşmaya ağır tepki gösterdi.",
+          link: "https://milliyet.com.tr/genc-fenerbahceliler-den-aziz-fenerbahce-1881889-skorerhaber"
+        },
+        {
+          baslik: "GFB ve Taraftar Gruplarıyla Gerginlik (2014)",
+          metin: "Aziz Yıldırım, Passolig döneminde taraftar gruplarını ve tribündeki rant iddialarını hedef aldı; kombinesi iptal edilen bazı taraftarlar hakkında suç duyurusunda bulunduğunu söyledi.",
+          link: "https://www.milliyet.com.tr/skorer/aziz-yildirim-gfbye-sert-cikti-1969680"
+        },
+        {
+          baslik: "Maltepe'de Yeni Stadyum Fikrine Taraftar Tepkisi (2026)",
+          metin: "Aziz Yıldırım'ın Maltepe'de yeni stadyum için nabız yoklayan açıklamaları, çok sayıda taraftarın sosyal medyada tepkisini çekti. Bazı taraftarlar stadın yeri değişmeyeceğine dair eski sözlerini hatırlattı.",
+          link: "https://notbir.com.tr/spor/maltepe-de-yeni-stadyum-icin-nabiz-yokladi-aziz-yildirim-a-fenerbahcelilerden-buyuk-tepki"
+        },
+        {
+          baslik: "Acun Ilıcalı ile Loca Anlaşmazlığı (Ekim 2026)",
+          metin: "Stattaki loca konusunda Acun Ilıcalı ile yaşanan anlaşmazlık büyüdü. Basına göre Aziz Yıldırım yönetimindeki kulüp loca için dördüncü kez mahkemeye başvurdu.",
+          link: "https://www.milliyet.com.tr/skorer/fenerbahce-baskani-aziz-yildirim-acun-ilicalinin-locasi-icin-4-kez-mahkemeye-basvurdu-7680368"
+        },
+        {
+          baslik: "Bülent Uygun'dan 'Sessizlik' Eleştirisi (2026)",
+          metin: "Kocaelispor beraberliğinin ardından yorumcu Bülent Uygun, Aziz Yıldırım'ı hakem kurulu ve kulüp içi tartışmalar karşısında sessiz kalmakla eleştirdi.",
+          link: "https://spor.haber7.com/fenerbahce/haber/3678885-fenerbahce-efsanesinden-aziz-yildirima-cok-sert-tepki"
+        },
+        {
+          baslik: "Soyunma Odasında 'Hepinizi Kovarım' İddiası (Aralık 2026)",
+          metin: "Başakşehir ile 2-2 biten maçın ardından Aziz Yıldırım'ın soyunma odasında futbolculara çok sert çıktığı ve 'Hepinizi kovarım' dediği öne sürüldü.",
+          link: "https://haberiniz.com.tr/fenerbahcede-aziz-yildirimdan-futbolculara-sert-uyari-hepinizi-kovarim"
+        },
+        {
+          baslik: "Konya Havalimanı'nda İstifa Çağrısı (Ekim 2016)",
+          metin: "Konyaspor maçı için Konya'ya gelen kafileyi karşılayan az sayıda taraftar, Aziz Yıldırım ve yönetimini istifaya davet etti. Yıldırım bu protestoya alkışla karşılık verdi.",
+          link: "http://www.cumhuriyet.com.tr/haber/futbol/620293/Aziz_Yildirim_dan_kendisini_protesto_eden_taraftarlara_alkisli_cevap.html"
+        },
+        {
+          baslik: "Galatasaray Derbisi Sonrası İstifa Çağrıları (Ekim 2026)",
+          metin: "26 Ekim 2026'daki derbinin ardından bazı taraftarlar takımın durumundan Aziz Yıldırım'ı sorumlu tutarak istifa çağrısı yaptı.",
+          link: "https://www.haberhergun.com/haber/fenerbahce-taraftarlarindan-aziz-yildirim-a-istifa-cagrisi_81701/"
+        },
+        {
+          baslik: "Göztepe Yenilgisinde Tribün Protestosu (2026)",
+          metin: "2-1 kaybedilen Göztepe maçının son bölümünde taraftarlar 'Yönetim istifa' tezahüratlarıyla Aziz Yıldırım ve yönetimine tepki gösterdi.",
+          link: "https://www.haberler.com/spor/fenerbahce-goztepe-ye-2-1-yenildi-taraftarlar-20384141-haberi/"
+        },
+        {
+          baslik: "Kasımpaşa Maçı Sonrası 'Yönetim İstifa' Sesleri (Aralık 2026)",
+          metin: "18 Aralık 2026'daki 0-0'lık Kasımpaşa maçının ardından taraftarlar 'Yönetim istifa' tezahüratı yaptı.",
+          link: "https://www.hurriyet.com.tr/sporarena/fenerbahce-taraftari-isyan-etti-aziz-yildirim-istifa-43419460"
+        },
+        {
+          baslik: "Başkanvekili Barış Göktürk'ün İstifası (Aralık 2026)",
+          metin: "Başkanvekili Barış Göktürk, 23 Aralık 2026'daki basın toplantısında yönetime yönelik eleştirilerini dile getirerek görevinden istifa etti.",
+          link: "https://www.hurriyet.com.tr/sporarena/fenerbahce-yonetiminde-kriz-baskan-vekili-baris-gokturk-istifa-etti-43424325"
+        },
+        {
+          baslik: "1 Oy Farkla Seçim ve İtiraz Tartışmaları (Şubat 1998)",
+          metin: "1998 başkanlık seçiminde Vefa Küçük'e karşı yalnızca 1 oy farkla kazanan Aziz Yıldırım dönemi tartışmalı başladı; 2000 kongresinde ise 2.657'ye karşı 1.980 oyla yeniden seçilerek bu farkı 677 oya çıkardı.",
+          link: "https://www.hurriyet.com.tr/sporarena/yildirim-fark-atti-39134912"
+        },
+        {
+          baslik: "Eski Başkan Ali Şen ile Polemikler (2000'ler–2010)",
+          metin: "Eski başkan Ali Şen ile Aziz Yıldırım arasında yıllara yayılan karşılıklı demeçler ve kırgınlıklar medyaya sık sık yansıdı; Eylül 2010'daki 'düğüne gelmesin demedim' açıklaması da bu sürtüşmenin bilinen başlıklarından biri oldu.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirimdan-ali-sen-aciklamasi-15843117"
+        },
+        {
+          baslik: "'Bırakıyorum' Açıklaması ve Kısa Süre Sonra Geri Dönüş (Mayıs–Haziran 2006)",
+          metin: "Mayıs 2006'da Denizlispor maçının ardından 'Bırakacağım, birincisi gibi olmayacak, bir daha geri dönmeyeceğim' diyen Aziz Yıldırım'ın kısa süre sonra yeniden başkanlığa dönmesi spor basınında ağır eleştirilere konu oldu.",
+          link: "https://www.hurriyet.com.tr/yazarlar/erman-toroglu/yildirim-aciklamali-4513527"
+        },
+        {
+          baslik: "Haluk Ulusoy Federasyonu ile Sert TFF Polemikleri (2006–2008)",
+          metin: "2006'da TFF Başkanı Haluk Ulusoy'u mali kurulda devirme çıkışları Türk futbolunda büyük tartışma yarattı; İlhan Cavcav gibi kulüp başkanları bu gerilime sert tepki gösterdi.",
+          link: "https://www.hurriyet.com.tr/sporarena/cavcav-yildirim-istifa-etsin-4251397"
+        },
+        {
+          baslik: "2009 Kongresi: Şadan Kalkavan Polemiği ve '3 Yıl Üst Üste' Sözü (Mayıs 2009)",
+          metin: "Mayıs 2009 başkanlık kongresinde rakip aday Şadan Kalkavan ile kürsüden sert suçlamalar yaşandı; Aziz Yıldırım'ın '3 yıl üst üste şampiyonluk' hedefi ve sözü sonraki sezonlarda kupaların kaçmasıyla sık sık eleştirildi.",
+          link: "https://www.hurriyet.com.tr/sporarena/sadan-kalkavan-teneke-kupayi-bile-alamadik-11711176"
+        },
+        {
+          baslik: "Trabzonspor Yönetimleriyle Bitmeyen Kupa Polemikleri (2010–2014)",
+          metin: "2010-11 şampiyonluk kupası üzerinden Trabzonspor yönetimi ve Başkan İbrahim Hacıosmanoğlu'nun 'Ya o kupayı alacağız ya da o kupa bizi' çıkışlarıyla yıllara yayılan en gergin kulüpler arası polemik yaşandı.",
+          link: "https://www.hurriyet.com.tr/sporarena/ibrahim-haciosmanoglu-ya-o-kupayi-alacagiz-ya-da-o-kupa-bizi-24604378"
+        },
+        {
+          baslik: "Yayıncı Kuruluş ve Spor Yorumcularıyla Boykot Krizleri (2008–2015)",
+          metin: "Aziz Yıldırım yönetimi, eleştirel yorum ve yayın politikaları nedeniyle yayıncı kuruluş Lig TV ile spor yazarlarına karşı sık sık boykot ve sert resmi açıklama yöntemine başvurdu.",
+          link: "https://www.milliyet.com.tr/skorer/fenerbahceden-hincal-uluca-sert-yanit-505247"
+        },
+        {
+          baslik: "Ünal Aysal ve Galatasaray Yönetimiyle Sert Söz Düelloları (2012–2014)",
+          metin: "Galatasaray Başkanı Ünal Aysal ile girilen karşılıklı bildiriler ve maç imaları üzerinden yürüyen sert açıklamalar, iki kulüp arasındaki gerilimi uzun süre saha dışına taşıdı.",
+          link: "https://www.hurriyet.com.tr/sporarena/unal-aysaldan-aziz-yildirima-sert-yanit-19944100"
+        },
+        {
+          baslik: "2013 Seçimi: Mehmet Ali Aydınlar ile Gergin Kongre (Kasım 2013)",
+          metin: "2–3 Kasım 2013'te gerçekleştirilen ve kulüp tarihinin en yüksek katılımlı kongrelerinden biri olan seçimde Aziz Yıldırım, Mehmet Ali Aydınlar'a karşı 6.821 oyla yeniden başkan seçildi; yarış sert geçti.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirim-baskanlikta-20-yilini-geride-birakiyor-40741472"
+        },
+        {
+          baslik: "'Hedef 1 Milyon Üye' Vaadi ve Tartışmalar (2014–2017)",
+          metin: "Ekim 2014'te dev gelir vaadiyle duyurulan 'Hedef 1 Milyon Üye' projesi daha ilk günlerden üye sayısı ve gerçekçilik tartışmalarına konu oldu; ilerleyen yıllarda hedeflenen rakamların çok uzağında kalmasıyla eleştirildi.",
+          link: "https://www.hurriyet.com.tr/sporarena/1-milyon-fark-olur-sonra-27495619"
+        },
+        {
+          baslik: "2015 Genel Kurulu ve Hulusi Belgü ile Sert Tartışmalar (Mayıs 2015)",
+          metin: "Mayıs 2015'teki Olağan Genel Kurul döneminde başkanlığa aday olan kongre üyesi Hulusi Belgü ile Aziz Yıldırım arasında çok sert karşılıklı suçlamalar ve basın açıklamaları yaşandı.",
+          link: "https://www.hurriyet.com.tr/sporarena/hulusi-belgu-aziz-yildirimin-iddialarina-yanit-verdi-29121999"
+        },
+        {
+          baslik: "Fikret Orman ve Beşiktaş Yönetimiyle Sert Polemikler (2016–2018)",
+          metin: "Gökhan Gönül transferi ve karşılıklı açıklamalar üzerinden Aziz Yıldırım ile Beşiktaş Başkanı Fikret Orman arasında gerginlik yaşandı; Orman, Yıldırım'ın sözlerine yanıt vermek istemediğini kamuoyuna duyurdu.",
+          link: "https://www.memurpostasi.com/amp/haber/8158977/fikret-orman-resmen-acikladi-gokhan-gonul"
+        },
+        {
+          baslik: "2018 Seçimi: Ali Koç Karşısında Tarihi Fark (Haziran 2018)",
+          metin: "3 Haziran 2018'deki Olağan Seçimli Genel Kurul'da 20 yıllık başkanlık dönemi sona erdi; Ali Koç 16.092 oyla başkan seçilirken Aziz Yıldırım 4.644 oyda kaldı.",
+          link: "https://www.hurriyet.com.tr/sporarena/aziz-yildirim-fenerbahcede-13-kez-baskanliga-secildi-43197102"
+        },
+      ],
+      "arsiv": [
+        {
+          tekSayfa: true,
+          baslik: "KAYNAKÇA",
+          metin: "Fenerbahçe SK\nGalatasaray SK\nTFF\nAnadolu Ajansı\nHürriyet\nMilliyet\nFanatik\nNTV\nNTV Spor\nbeIN SPORTS\nEurosport\nGoal\nSabah\nYeni Şafak\nEvrensel\nNefes\nTGRT Haber\nHaber 7\nİnternethaber\nBeyaz Gazete\nEgedesonsöz\nHaberiniz\nMemur Postası\nsuperFB"
+        }
+      ]
+    };
+
+    const GS = "Galatasaray", FB = "Fenerbahçe", BJK = "Beşiktaş", TS = "Trabzonspor", YOK = "Oynanmadı";
+    // yıl (sezon sonu): [Süper Lig, Türkiye Kupası, Süper Kupa]
+    const SEZONLAR = {
+      1998: [GS, BJK, BJK], 1999: [GS, GS, YOK], 2000: [GS, GS, YOK], 2001: [FB, "Gençlerbirliği", YOK],
+      2002: [GS, "Kocaelispor", YOK], 2003: [BJK, TS, YOK], 2004: [FB, TS, YOK], 2005: [FB, GS, YOK],
+      2006: [GS, BJK, BJK], 2007: [FB, BJK, FB], 2008: [GS, "Kayserispor", GS], 2009: [BJK, BJK, FB],
+      2010: ["Bursaspor", TS, TS], 2011: [FB, BJK, YOK], 2012: [GS, FB, GS], 2013: [GS, FB, GS],
+      2014: [FB, GS, FB], 2015: [GS, GS, GS], 2016: [BJK, GS, GS], 2017: [BJK, "Konyaspor", "Konyaspor"],
+      2018: [GS, "Akhisarspor", "Akhisarspor"]
+    };
+    const SOZ_BASLIKLARI = ["'Bırakıyorum'", "2009 Kongresi", "'Hedef 1 Milyon"];
+    const YENI_SOZLER = [
+    ];
+    const sozMu = (o) => SOZ_BASLIKLARI.some((s) => o.baslik.startsWith(s));
+    const tumSozler = () => sabitIcerikler["SAHA DIŞI OLAYLAR"].filter(sozMu).concat(YENI_SOZLER);
+    const kupaSayisi = (yil) => (SEZONLAR[yil] || []).filter((t) => t === FB).length;
+
+    const $ = (id) => document.getElementById(id);
+    const yeni = (etiket, metin, sinif) => {
+      const e = document.createElement(etiket);
+      if (metin) e.textContent = metin;
+      if (sinif) e.className = sinif;
+      return e;
+    };
+    const yilBul = (baslik) => {
+      if (baslik.startsWith("Vítor")) return 2016;
+      if (baslik.startsWith("Eski Başkan Ali")) return 2010;
+      return Number((baslik.match(/(19|20)\d\d(?!')/) || [])[0]);
+    };
+    const ac = (ad) => {
+      $("baslik").textContent = ad;
+      $("icerik").textContent = "";
+      $("pencere").showModal();
+      $("pencere").scrollTop = 0;
+    };
+    const olayKutusu = (olay) => {
+      const d = yeni("details");
+      d.append(yeni("summary", olay.baslik), yeni("p", olay.metin));
+      if (/^https:\/\//.test(olay.link || "")) {
+        const a = yeni("a", "Kaynağa Git →");
+        a.href = olay.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+        d.append(a);
+      }
+      return d;
+    };
+    const yilAc = (yil) => {
+      ac(String(yil));
+      const sampiyon = yeni("section", "", "sampiyonlar");
+      sampiyon.append(yeni("h3", yil === 2026 ? "2026-27 Sezonu (devam ediyor)" : (yil - 1) + "-" + String(yil).slice(2) + " Sezonu Şampiyonları"));
+      ["Süper Lig", "Türkiye Kupası", "Süper Kupa"].forEach((ad, i) => {
+        const kazanan = SEZONLAR[yil] ? SEZONLAR[yil][i] : "Henüz belli değil";
+        const kutu = yeni("div", "", kazanan === "Fenerbahçe" ? "kupa fb" : "kupa");
+        kutu.append(yeni("small", ad), yeni("b", kazanan));
+        sampiyon.append(kutu);
+      });
+      const kaynak = yeni("p", "Kaynak: ", "kupa-kaynak");
+      for (const [ad, adres] of [["Lig (RSSSF)", "https://www.rsssf.org/tablest/turkchamp.html"], ["Türkiye Kupası (TFF)", "https://www.tff.org/default.aspx?pageID=411"], ["Süper Kupa (TFF)", "https://www.tff.org/default.aspx?pageID=412"]]) {
+        const a = yeni("a", ad + " ");
+        a.href = adres; a.target = "_blank"; a.rel = "noopener noreferrer";
+        kaynak.append(a);
+      }
+      sampiyon.append(kaynak);
+      $("icerik").append(sampiyon);
+      const bolum = yeni("section", "", "olaylar");
+      const liste = sabitIcerikler["SAHA İÇİ OLAYLAR"].concat(sabitIcerikler["SAHA DIŞI OLAYLAR"]).filter((o) => yilBul(o.baslik) === yil && !sozMu(o));
+      bolum.append(yeni("h3", "Olaylar"));
+      if (liste.length) bolum.append(...liste.map(olayKutusu));
+      else bolum.append(yeni("p", "Bu yıl için kayıt yok."));
+      $("icerik").append(bolum);
+      const sozler = tumSozler().filter((o) => yilBul(o.baslik) === yil);
+      if (sozler.length) {
+        const bolum = yeni("section", "", "sozler");
+        bolum.append(yeni("h3", "Gerçekleşmeyen ve Tartışılan Sözler"), ...sozler.map(olayKutusu));
+        $("icerik").append(bolum);
+      }
+    };
+
+    const yillar = Array.from({ length: 21 }, (_, i) => 1998 + i).concat(2026);
+    for (const yil of yillar) {
+      const b = yeni("button", "", yil === 2026 ? "yil yarim" : "yil");
+      b.type = "button";
+      b.setAttribute("aria-label", yil + " olayları, " + (SEZONLAR[yil] ? kupaSayisi(yil) + " kupa" : "sezon sürüyor"));
+      const cubuk = yeni("i");
+      const ns = "http://www.w3.org/2000/svg";
+      const resim = document.createElementNS(ns, "svg");
+      resim.setAttribute("viewBox", "0 0 70 270");
+      const yazi = document.createElementNS(ns, "text");
+      for (const [ad, deger] of [["transform", "translate(70 270) rotate(-90)"], ["font-size", 100], ["textLength", 270], ["lengthAdjust", "spacing"]]) yazi.setAttribute(ad, deger);
+      yazi.textContent = yil;
+      resim.append(yazi);
+      cubuk.append(resim);
+      const sayi = yeni("span", "", "sayi");
+      sayi.append(yeni("b", SEZONLAR[yil] ? String(kupaSayisi(yil)) : "–"), yeni("small", SEZONLAR[yil] ? "KUPA" : "SÜRÜYOR"));
+      cubuk.append(sayi);
+      b.append(cubuk);
+      b.addEventListener("click", () => yilAc(yil));
+      $("cizelge").append(b);
+    }
+
+    // Besteler: { ad: "Görünecek ad", id: "YouTube video kimliği" }
+    const BESTELER = [];
+    $("beste-btn").hidden = BESTELER.length === 0;
+    $("beste-btn").addEventListener("click", () => {
+      ac("Taraftar Besteleri");
+      for (const beste of BESTELER) {
+        const kutu = yeni("section");
+        const video = yeni("iframe", "", "video");
+        video.src = "https://www.youtube-nocookie.com/embed/" + beste.id;
+        video.title = beste.ad;
+        video.allow = "encrypted-media; picture-in-picture; fullscreen";
+        video.referrerPolicy = "strict-origin-when-cross-origin";
+        kutu.append(yeni("h3", beste.ad), video);
+        $("icerik").append(kutu);
+      }
+    });
+    $("pencere").addEventListener("close", () => { $("icerik").textContent = ""; });
+
+    $("kaynak-btn").addEventListener("click", () => {
+      ac("Kaynakça");
+      $("icerik").append(yeni("div", sabitIcerikler.arsiv[0].metin, "kaynaklar"));
+    });
+    $("kapat").addEventListener("click", () => $("pencere").close());
+    $("pencere").addEventListener("click", (e) => { if (e.target === $("pencere")) $("pencere").close(); });
+
+    try { if (localStorage.getItem("tema") === "acik") document.body.classList.add("acik-tema"); } catch (e) {}
+    $("tema-btn").addEventListener("click", () => {
+      const acik = document.body.classList.toggle("acik-tema");
+      try { localStorage.setItem("tema", acik ? "acik" : "koyu"); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
